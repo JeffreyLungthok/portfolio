@@ -31,7 +31,7 @@ public class Client
         String WATCHLISTS = "watchlists"; //$NON-NLS-1$
     }
 
-    public static final int CURRENT_VERSION = 69;
+    public static final int CURRENT_VERSION = 70;
     public static final int VERSION_WITH_CURRENCY_SUPPORT = 29;
     public static final int VERSION_WITH_UNIQUE_FILTER_KEY = 57;
 
@@ -62,6 +62,7 @@ public class Client
     private List<Account> accounts = new ArrayList<>();
     private List<Portfolio> portfolios = new ArrayList<>();
     private List<InvestmentPlan> plans;
+    private List<ScenarioDefinition> scenarios;
     private List<Taxonomy> taxonomies;
     private List<Dashboard> dashboards;
 
@@ -105,6 +106,9 @@ public class Client
 
         if (plans == null)
             plans = new ArrayList<>();
+
+        if (scenarios == null)
+            scenarios = new ArrayList<>();
 
         if (taxonomies == null)
             taxonomies = new ArrayList<>();
@@ -206,6 +210,23 @@ public class Client
     public void removePlan(InvestmentPlan plan)
     {
         plans.remove(plan);
+    }
+
+    public List<ScenarioDefinition> getScenarios()
+    {
+        return Collections.unmodifiableList(scenarios);
+    }
+
+    public void addScenario(ScenarioDefinition scenario)
+    {
+        scenarios.add(scenario);
+        markDirty();
+    }
+
+    public void removeScenario(ScenarioDefinition scenario)
+    {
+        scenarios.remove(scenario);
+        markDirty();
     }
 
     public List<Security> getSecurities()

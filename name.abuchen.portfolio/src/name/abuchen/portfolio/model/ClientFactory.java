@@ -947,6 +947,8 @@ public class ClientFactory
                 removeSourceAttributeFromTaxonomy(client);
             case 68: // NOSONAR
                 // added exDate date field
+            case 69: // NOSONAR
+                // added scenario planning (ScenarioDefinition, ScenarioAsset)
 
                 client.setVersion(Client.CURRENT_VERSION);
                 break;
@@ -1897,6 +1899,9 @@ public class ClientFactory
         xstream.alias("category", Category.class); // NOSONAR
         xstream.alias("watchlist", Watchlist.class);
         xstream.alias("investment-plan", InvestmentPlan.class);
+        xstream.alias("scenario-definition", ScenarioDefinition.class);
+        xstream.alias("scenario-asset", ScenarioAsset.class);
+        xstream.useAttributeFor(ScenarioAsset.class, "assetType");
         xstream.alias("attribute-type", AttributeType.class);
 
         xstream.alias("price", SecurityPrice.class);

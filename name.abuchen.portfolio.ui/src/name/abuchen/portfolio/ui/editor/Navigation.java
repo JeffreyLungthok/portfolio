@@ -60,6 +60,7 @@ import name.abuchen.portfolio.ui.views.holdings.HoldingsPieChartView;
 import name.abuchen.portfolio.ui.views.payments.PaymentsView;
 import name.abuchen.portfolio.ui.views.settings.SettingsView;
 import name.abuchen.portfolio.ui.views.taxonomy.TaxonomyView;
+import name.abuchen.portfolio.ui.views.scenario.ScenarioPlanningView;
 import name.abuchen.portfolio.ui.views.trades.TradeDetailsView;
 import name.abuchen.portfolio.ui.wizards.datatransfer.taxonomy.MultiTaxonomyImportWizard;
 
@@ -479,6 +480,7 @@ public final class Navigation
         masterData.add(new Item(Messages.LabelPortfolios, Images.PORTFOLIO, PortfolioListView.class));
         masterData.add(new Item(Messages.LabelGroupedAccounts, Images.GROUPEDACCOUNTS, GroupedAccountsListView.class));
         masterData.add(new Item(Messages.LabelInvestmentPlans, Images.INVESTMENTPLAN, InvestmentPlanListView.class));
+        masterData.add(new Item(Messages.LabelScenarioPlanning, Images.VIEW_LINECHART, ScenarioPlanningView.class));
         masterData.add(new Item(Messages.LabelAllTransactions, AllTransactionsView.class));
     }
 
